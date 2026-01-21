@@ -1,0 +1,339 @@
+# Tech Terminal 実装チケット
+
+## Phase 1: プロジェクトセットアップ
+
+### 1.1 Next.js プロジェクト初期化
+- [ ] Next.js 14+ (App Router) プロジェクト作成
+- [ ] TypeScript 設定
+- [ ] ESLint / Prettier 設定
+- [ ] パス エイリアス設定 (`@/`)
+
+### 1.2 shadcn/ui セットアップ
+- [ ] Tailwind CSS 設定
+- [ ] shadcn/ui 初期化
+- [ ] 必要なコンポーネントをインストール
+  - [ ] Button
+  - [ ] Card
+  - [ ] Dialog
+  - [ ] Input
+  - [ ] Tabs
+  - [ ] Badge
+  - [ ] Select
+  - [ ] RadioGroup
+  - [ ] Textarea
+  - [ ] Skeleton
+
+### 1.3 依存パッケージインストール
+- [ ] TanStack Query
+- [ ] React Hook Form
+- [ ] Zod (@hookform/resolvers)
+- [ ] Firebase SDK
+- [ ] date-fns
+- [ ] nanoid
+- [ ] sonner (トースト)
+- [ ] lucide-react (アイコン)
+- [ ] open-graph-scraper
+
+### 1.4 Firebase セットアップ
+- [ ] Firebase プロジェクト作成
+- [ ] Firestore 有効化
+- [ ] 環境変数設定 (.env.local)
+- [ ] Firebase 初期化ファイル作成 (`lib/firebase/config.ts`)
+
+---
+
+## Phase 2: 基盤実装
+
+### 2.1 型定義
+- [ ] `types/article.ts` - Article, ArticleFormData, ArticleFilters
+- [ ] `types/comment.ts` - Comment, CommentFormData
+- [ ] `types/course.ts` - Course, CourseSlug
+- [ ] `types/tag.ts` - Tag, TagCategory
+- [ ] `types/ogp.ts` - OgpData, OgpResponse
+
+### 2.2 バリデーションスキーマ
+- [ ] `lib/validations/article.ts` - 記事バリデーション
+- [ ] `lib/validations/comment.ts` - コメントバリデーション
+
+### 2.3 ユーティリティ関数
+- [ ] `lib/utils/cn.ts` - クラス名結合
+- [ ] `lib/utils/url.ts` - URL正規化（クエリパラメータ除去）
+- [ ] `lib/utils/date.ts` - 日付フォーマット（相対時間表示）
+
+### 2.4 定数定義
+- [ ] `constants/courses.ts` - コース一覧
+- [ ] `constants/tags.ts` - プリセットタグ一覧
+
+### 2.5 プロバイダー設定
+- [ ] `providers/query-provider.tsx` - TanStack Query Provider
+- [ ] `app/layout.tsx` にプロバイダー適用
+
+---
+
+## Phase 3: Firebase操作実装
+
+### 3.1 記事 CRUD
+- [ ] `lib/firebase/articles.ts`
+  - [ ] `getArticles()` - 記事一覧取得（フィルター・ページネーション対応）
+  - [ ] `getArticleById()` - 記事詳細取得
+  - [ ] `createArticle()` - 記事作成
+  - [ ] `updateArticle()` - 記事更新
+  - [ ] `deleteArticle()` - 記事削除（ソフトデリート）
+  - [ ] `checkDuplicateUrl()` - URL重複チェック
+
+### 3.2 コメント操作
+- [ ] `lib/firebase/comments.ts`
+  - [ ] `addComment()` - コメント追加
+  - [ ] `deleteComment()` - コメント削除（ソフトデリート）
+
+### 3.3 マスタデータ取得
+- [ ] `lib/firebase/courses.ts`
+  - [ ] `getCourses()` - コース一覧取得
+- [ ] `lib/firebase/tags.ts`
+  - [ ] `getTags()` - タグ一覧取得
+  - [ ] `createTag()` - 新規タグ追加
+
+### 3.4 Firestore初期データ
+- [ ] courses コレクション初期データ投入
+- [ ] tags コレクション初期データ投入（プリセットタグ）
+
+---
+
+## Phase 4: カスタムフック実装
+
+### 4.1 記事関連フック
+- [ ] `hooks/use-articles.ts`
+  - [ ] `useArticles()` - 記事一覧取得
+  - [ ] `useArticle()` - 記事詳細取得
+  - [ ] `useCreateArticle()` - 記事作成ミューテーション
+  - [ ] `useUpdateArticle()` - 記事更新ミューテーション
+  - [ ] `useDeleteArticle()` - 記事削除ミューテーション
+
+### 4.2 コメント関連フック
+- [ ] `hooks/use-comments.ts`
+  - [ ] `useAddComment()` - コメント追加ミューテーション
+  - [ ] `useDeleteComment()` - コメント削除ミューテーション
+
+### 4.3 マスタデータフック
+- [ ] `hooks/use-courses.ts` - コース一覧取得
+- [ ] `hooks/use-tags.ts` - タグ一覧取得・追加
+
+### 4.4 OGP取得フック
+- [ ] `hooks/use-ogp.ts` - OGP情報取得
+
+### 4.5 ページネーションフック
+- [ ] `hooks/use-pagination.ts` - ページ状態管理
+
+---
+
+## Phase 5: API Route実装
+
+### 5.1 OGP取得API
+- [ ] `app/api/ogp/route.ts`
+  - [ ] URLパラメータ受け取り
+  - [ ] open-graph-scraper でOGP取得
+  - [ ] 成功/失敗レスポンス返却
+  - [ ] エラーハンドリング
+
+---
+
+## Phase 6: レイアウトコンポーネント実装
+
+### 6.1 共通レイアウト
+- [ ] `components/layout/header.tsx` - ヘッダー（ロゴ、記事追加ボタン）
+- [ ] `components/layout/container.tsx` - コンテナ
+
+### 6.2 共通コンポーネント
+- [ ] `components/common/loading.tsx` - ローディング表示
+- [ ] `components/common/empty-state.tsx` - 空状態表示
+- [ ] `components/common/pagination.tsx` - ページネーション
+
+---
+
+## Phase 7: フィルターコンポーネント実装
+
+### 7.1 コースタブ
+- [ ] `components/filter/course-tabs.tsx`
+  - [ ] All + 各コースタブ表示
+  - [ ] 選択状態管理
+  - [ ] URLパラメータ連携
+
+### 7.2 検索バー
+- [ ] `components/filter/search-bar.tsx`
+  - [ ] 検索入力フィールド
+  - [ ] デバウンス処理
+  - [ ] URLパラメータ連携
+
+### 7.3 タグフィルター
+- [ ] `components/filter/tag-filter.tsx`
+  - [ ] タグ複数選択
+  - [ ] URLパラメータ連携
+
+---
+
+## Phase 8: 記事コンポーネント実装
+
+### 8.1 記事カード
+- [ ] `components/article/article-card.tsx`
+  - [ ] サムネイル表示
+  - [ ] タイトル表示
+  - [ ] タグバッジ表示
+  - [ ] コメントプレビュー
+  - [ ] クリックで詳細モーダル
+
+### 8.2 記事一覧
+- [ ] `components/article/article-list.tsx`
+  - [ ] グリッドレイアウト
+  - [ ] ローディング状態
+  - [ ] 空状態
+
+### 8.3 記事フォーム
+- [ ] `components/article/article-form.tsx`
+  - [ ] URL入力 + OGP取得ボタン
+  - [ ] OGPプレビュー表示
+  - [ ] OGP取得失敗時の手動入力
+  - [ ] タイトル入力（編集可能）
+  - [ ] コース選択（ラジオボタン）
+  - [ ] タグ選択 + 自由追加
+  - [ ] React Hook Form + Zod バリデーション
+  - [ ] 送信処理
+
+### 8.4 記事追加・編集モーダル
+- [ ] `components/article/article-form-dialog.tsx`
+  - [ ] 追加/編集モード切り替え
+  - [ ] フォーム組み込み
+  - [ ] 送信成功時のトースト通知
+
+### 8.5 記事詳細モーダル
+- [ ] `components/article/article-detail-dialog.tsx`
+  - [ ] サムネイル表示
+  - [ ] タイトル・description表示
+  - [ ] タグ表示
+  - [ ] コメント一覧
+  - [ ] コメント追加フォーム
+  - [ ] 外部リンクボタン
+  - [ ] 編集ボタン
+  - [ ] 削除ボタン
+
+### 8.6 削除確認ダイアログ
+- [ ] `components/article/article-delete-dialog.tsx`
+  - [ ] 確認メッセージ
+  - [ ] キャンセル/削除ボタン
+  - [ ] 削除処理
+
+---
+
+## Phase 9: コメントコンポーネント実装
+
+### 9.1 コメント一覧
+- [ ] `components/comment/comment-list.tsx`
+  - [ ] コメント一覧表示
+  - [ ] 削除済みコメント非表示
+
+### 9.2 コメントアイテム
+- [ ] `components/comment/comment-item.tsx`
+  - [ ] 投稿者名表示
+  - [ ] コメント本文表示
+  - [ ] 投稿日時表示（相対時間）
+  - [ ] 削除ボタン
+
+### 9.3 コメントフォーム
+- [ ] `components/comment/comment-form.tsx`
+  - [ ] 投稿者名入力
+  - [ ] コメント入力
+  - [ ] React Hook Form + Zod バリデーション
+  - [ ] 送信処理
+
+---
+
+## Phase 10: ページ実装
+
+### 10.1 トップページ（記事一覧）
+- [ ] `app/page.tsx`
+  - [ ] Header 配置
+  - [ ] CourseTabs 配置
+  - [ ] SearchBar 配置
+  - [ ] TagFilter 配置
+  - [ ] ArticleList 配置
+  - [ ] Pagination 配置
+  - [ ] ArticleFormDialog（追加用）
+  - [ ] ArticleDetailDialog
+  - [ ] URLパラメータからフィルター状態復元
+
+---
+
+## Phase 11: レスポンシブ対応
+
+### 11.1 PC対応
+- [ ] コースタブ表示
+- [ ] 3列グリッド
+
+### 11.2 スマホ対応
+- [ ] コースドロップダウン切り替え
+- [ ] 1〜2列グリッド
+- [ ] モーダルのフルスクリーン表示
+
+---
+
+## Phase 12: 仕上げ
+
+### 12.1 エラーハンドリング
+- [ ] ネットワークエラー時のトースト通知
+- [ ] バリデーションエラー表示
+- [ ] OGP取得失敗時のUI
+
+### 12.2 ローディング状態
+- [ ] 記事一覧のスケルトン表示
+- [ ] ボタンのローディング状態
+
+### 12.3 パフォーマンス最適化
+- [ ] 画像の遅延読み込み (Next.js Image)
+- [ ] モーダルの動的インポート
+- [ ] React.memo によるメモ化
+
+### 12.4 最終確認
+- [ ] 全機能の動作確認
+- [ ] レスポンシブ確認（PC / スマホ）
+- [ ] エラーケースの確認
+- [ ] Vercel デプロイ
+
+---
+
+## 依存関係
+
+```
+Phase 1 (セットアップ)
+    ↓
+Phase 2 (基盤)
+    ↓
+Phase 3 (Firebase) ← Phase 4 (フック) ← Phase 5 (API)
+    ↓
+Phase 6 (レイアウト)
+    ↓
+Phase 7 (フィルター) + Phase 8 (記事) + Phase 9 (コメント)
+    ↓
+Phase 10 (ページ統合)
+    ↓
+Phase 11 (レスポンシブ)
+    ↓
+Phase 12 (仕上げ)
+```
+
+---
+
+## 見積もり目安
+
+| Phase | 内容 | 規模 |
+|-------|------|------|
+| 1 | プロジェクトセットアップ | 小 |
+| 2 | 基盤実装 | 小 |
+| 3 | Firebase操作実装 | 中 |
+| 4 | カスタムフック実装 | 中 |
+| 5 | API Route実装 | 小 |
+| 6 | レイアウトコンポーネント | 小 |
+| 7 | フィルターコンポーネント | 中 |
+| 8 | 記事コンポーネント | 大 |
+| 9 | コメントコンポーネント | 中 |
+| 10 | ページ実装 | 中 |
+| 11 | レスポンシブ対応 | 小 |
+| 12 | 仕上げ | 小 |
