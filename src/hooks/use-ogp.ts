@@ -1,11 +1,11 @@
 import { useMutation } from '@tanstack/react-query';
-import { OGPData } from '@/types';
+import { OgpData } from '@/types';
 
 interface FetchOGPError {
   error: string;
 }
 
-async function fetchOGP(url: string): Promise<OGPData> {
+async function fetchOGP(url: string): Promise<OgpData> {
   const response = await fetch('/api/ogp', {
     method: 'POST',
     headers: {

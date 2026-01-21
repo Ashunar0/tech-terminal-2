@@ -246,32 +246,32 @@
 
 ---
 
-## Phase 10: ページ実装
+## Phase 10: ページ実装 ✅
 
 ### 10.1 トップページ（記事一覧）
-- [ ] `app/page.tsx`
-  - [ ] Header 配置
-  - [ ] CourseTabs 配置
-  - [ ] SearchBar 配置
-  - [ ] TagFilter 配置
-  - [ ] ArticleList 配置
-  - [ ] Pagination 配置
-  - [ ] ArticleFormDialog（追加用）
-  - [ ] ArticleDetailDialog
-  - [ ] URLパラメータからフィルター状態復元
+- [x] `app/page.tsx`
+  - [x] Header 配置
+  - [x] CourseTabs 配置
+  - [x] SearchBar 配置
+  - [x] TagFilter 配置
+  - [x] ArticleList 配置
+  - [x] Pagination 配置
+  - [x] ArticleFormDialog（追加用）
+  - [x] ArticleDetailDialog
+  - [x] URLパラメータからフィルター状態復元
 
 ---
 
-## Phase 11: レスポンシブ対応
+## Phase 11: レスポンシブ対応 ✅
 
 ### 11.1 PC対応
-- [ ] コースタブ表示
-- [ ] 3列グリッド
+- [x] コースタブ表示
+- [x] 3列グリッド
 
 ### 11.2 スマホ対応
-- [ ] コースドロップダウン切り替え
-- [ ] 1〜2列グリッド
-- [ ] モーダルのフルスクリーン表示
+- [x] コースドロップダウン切り替え
+- [x] 1〜2列グリッド
+- [x] モーダルのフルスクリーン表示
 
 ---
 

@@ -1,7 +1,9 @@
 export interface OgpData {
   title: string;
-  description: string | null;
-  image: string | null;
+  description: string;
+  image: string;
+  siteName: string;
+  favicon: string;
 }
 
 export interface OgpResponse {

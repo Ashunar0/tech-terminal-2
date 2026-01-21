@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import ogs from 'open-graph-scraper';
-import { OGPData } from '@/types';
+import { OgpData } from '@/types';
 
 export async function POST(request: NextRequest) {
   try {
@@ -41,7 +41,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const ogpData: OGPData = {
+    const ogpData: OgpData = {
       title: result.ogTitle || result.dcTitle || '',
       description: result.ogDescription || result.dcDescription || '',
       image: result.ogImage?.[0]?.url || '',

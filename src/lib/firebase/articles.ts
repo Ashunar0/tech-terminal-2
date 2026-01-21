@@ -12,6 +12,7 @@ import {
   startAfter,
   Timestamp,
   DocumentSnapshot,
+  QueryConstraint,
 } from 'firebase/firestore';
 import { db } from './config';
 import { Article, ArticleFormData, ArticleFilters, Comment } from '@/types';
@@ -31,7 +32,7 @@ export async function getArticles(
   const articlesRef = collection(db, ARTICLES_COLLECTION);
 
   // クエリ構築
-  const constraints = [
+  const constraints: QueryConstraint[] = [
     where('deletedAt', '==', null),
     orderBy('createdAt', 'desc'),
   ];
