@@ -17,9 +17,9 @@ interface ArticleSkeletonProps {
   count?: number;
 }
 
-export function ArticleSkeleton({ count = 6 }: ArticleSkeletonProps) {
+export function ArticleSkeleton({ count = 8 }: ArticleSkeletonProps) {
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {Array.from({ length: count }).map((_, i) => (
         <div key={i} className="rounded-lg border p-4">
           <Skeleton className="mb-4 h-40 w-full rounded-md" />
