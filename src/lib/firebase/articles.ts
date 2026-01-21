@@ -9,9 +9,7 @@ import {
   where,
   orderBy,
   limit,
-  startAfter,
   Timestamp,
-  DocumentSnapshot,
   QueryConstraint,
 } from 'firebase/firestore';
 import { db } from './config';
@@ -23,30 +21,18 @@ const ARTICLES_COLLECTION = 'articles';
 const PAGE_SIZE = 20;
 
 /**
- * 記事一覧を取得（フィルター・ページネーション対応）
+ * 記事一覧を取得（フィルター対応）
  */
 export async function getArticles(
-  filters: ArticleFilters,
-  lastDoc?: DocumentSnapshot
-): Promise<{ articles: Article[]; lastDoc: DocumentSnapshot | null }> {
+  filters: ArticleFilters
+): Promise<{ articles: Article[]; lastDoc: null }> {
   const articlesRef = collection(db, ARTICLES_COLLECTION);
 
-  // クエリ構築
+  // シンプルなクエリ（インデックス不要）
   const constraints: QueryConstraint[] = [
     where('deletedAt', '==', null),
     orderBy('createdAt', 'desc'),
   ];
-
-  // コースフィルター
-  if (filters.course !== 'all') {
-    constraints.unshift(where('course', '==', filters.course));
-  }
-
-  // ページネーション
-  if (lastDoc) {
-    constraints.push(startAfter(lastDoc));
-  }
-  constraints.push(limit(PAGE_SIZE));
 
   const q = query(articlesRef, ...constraints);
   const snapshot = await getDocs(q);
@@ -56,8 +42,15 @@ export async function getArticles(
     ...doc.data(),
   })) as Article[];
 
-  // クライアントサイドでタグ・検索フィルター適用
+  // クライアントサイドでフィルター適用
   let filteredArticles = articles;
+
+  // コースフィルター
+  if (filters.course !== 'all') {
+    filteredArticles = filteredArticles.filter(
+      (article) => article.course === filters.course
+    );
+  }
 
   // タグフィルター
   if (filters.tags.length > 0) {
@@ -82,10 +75,7 @@ export async function getArticles(
     );
   }
 
-  const newLastDoc =
-    snapshot.docs.length > 0 ? snapshot.docs[snapshot.docs.length - 1] : null;
-
-  return { articles: filteredArticles, lastDoc: newLastDoc };
+  return { articles: filteredArticles, lastDoc: null };
 }
 
 /**
