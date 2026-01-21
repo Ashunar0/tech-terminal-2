@@ -12,7 +12,13 @@ export {
 export { useAddComment, useDeleteComment } from './use-comments';
 
 // Courses
-export { courseKeys, useCourses } from './use-courses';
+export {
+  courseKeys,
+  useCourses,
+  useCreateCourse,
+  useUpdateCourse,
+  useDeleteCourse,
+} from './use-courses';
 
 // Tags
 export { tagKeys, useTags, useCreateTag } from './use-tags';

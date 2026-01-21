@@ -12,9 +12,7 @@ export const articleSchema = z.object({
     .max(200, 'タイトルは200文字以内で入力してください'),
   thumbnail: z.string(),
   description: z.string(),
-  course: z.enum(['web', 'game', 'python', 'webexpert', 'portfolio', 'ai'], {
-    message: 'コースを選択してください',
-  }),
+  course: z.string().min(1, 'コースを選択してください'),
   tags: z.array(z.string()).max(10, 'タグは10個以内で選択してください'),
 });
 

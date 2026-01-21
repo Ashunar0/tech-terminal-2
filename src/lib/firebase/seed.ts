@@ -1,41 +1,57 @@
 import { collection, getDocs, addDoc, writeBatch, doc } from 'firebase/firestore';
 import { db } from './config';
-import { COURSES } from '@/constants/courses';
+import { DEFAULT_COURSES } from '@/constants/courses';
 import { PRESET_TAGS } from '@/constants/tags';
 
 /**
- * コースマスタデータを投入
+ * コースマスタデータを投入（既存データはcolorフィールドを更新）
  */
-export async function seedCourses(): Promise<{ created: number; skipped: number }> {
+export async function seedCourses(): Promise<{
+  created: number;
+  updated: number;
+  skipped: number;
+}> {
   const coursesRef = collection(db, 'courses');
   const existingSnapshot = await getDocs(coursesRef);
-  const existingIds = new Set(existingSnapshot.docs.map((doc) => doc.id));
+  const existingDocs = new Map(
+    existingSnapshot.docs.map((d) => [d.id, d.data()])
+  );
 
   let created = 0;
+  let updated = 0;
   let skipped = 0;
 
   const batch = writeBatch(db);
 
-  for (const course of COURSES) {
-    if (existingIds.has(course.id)) {
-      skipped++;
-      continue;
-    }
-
+  for (const course of DEFAULT_COURSES) {
     const docRef = doc(db, 'courses', course.id);
-    batch.set(docRef, {
-      name: course.name,
-      slug: course.slug,
-      order: course.order,
-    });
-    created++;
+    const existing = existingDocs.get(course.id);
+
+    if (existing) {
+      // 既存データにcolorがなければ更新
+      if (!existing.color) {
+        batch.update(docRef, { color: course.color });
+        updated++;
+      } else {
+        skipped++;
+      }
+    } else {
+      // 新規作成
+      batch.set(docRef, {
+        name: course.name,
+        slug: course.slug,
+        color: course.color,
+        order: course.order,
+      });
+      created++;
+    }
   }
 
-  if (created > 0) {
+  if (created > 0 || updated > 0) {
     await batch.commit();
   }
 
-  return { created, skipped };
+  return { created, updated, skipped };
 }
 
 /**
@@ -72,7 +88,7 @@ export async function seedTags(): Promise<{ created: number; skipped: number }> 
  * 全ての初期データを投入
  */
 export async function seedAll(): Promise<{
-  courses: { created: number; skipped: number };
+  courses: { created: number; updated: number; skipped: number };
   tags: { created: number; skipped: number };
 }> {
   const courses = await seedCourses();

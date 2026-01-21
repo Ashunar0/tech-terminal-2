@@ -1,14 +1,9 @@
-export type CourseSlug =
-  | 'web'
-  | 'game'
-  | 'python'
-  | 'webexpert'
-  | 'portfolio'
-  | 'ai';
+export type CourseSlug = string;
 
 export interface Course {
   id: string;
   name: string;
-  slug: CourseSlug;
+  slug: string;
+  color: string;
   order: number;
 }

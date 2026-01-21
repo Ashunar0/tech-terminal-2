@@ -9,11 +9,16 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { articleSchema, ArticleFormValues } from '@/lib/validations/article';
-import { useFetchOGP, useTags, useCreateTag } from '@/hooks';
-import { COURSES } from '@/constants/courses';
+import { useFetchOGP, useTags, useCreateTag, useCourses } from '@/hooks';
 import { Article } from '@/types';
 import { cn } from '@/lib/utils';
 
@@ -29,6 +34,7 @@ export function ArticleForm({
   isSubmitting = false,
 }: ArticleFormProps) {
   const { data: allTags } = useTags();
+  const { data: courses } = useCourses();
   const createTag = useCreateTag();
   const fetchOGP = useFetchOGP();
   const [newTagName, setNewTagName] = useState('');
@@ -185,23 +191,21 @@ export function ArticleForm({
       {/* コース選択 */}
       <div className="space-y-2">
         <Label>コース *</Label>
-        <RadioGroup
+        <Select
           defaultValue={article?.course}
-          onValueChange={(value) =>
-            setValue('course', value as ArticleFormValues['course'])
-          }
+          onValueChange={(value) => setValue('course', value)}
         >
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {COURSES.map((course) => (
-              <div key={course.slug} className="flex items-center space-x-2">
-                <RadioGroupItem value={course.slug} id={course.slug} />
-                <Label htmlFor={course.slug} className="cursor-pointer">
-                  {course.name}
-                </Label>
-              </div>
+          <SelectTrigger>
+            <SelectValue placeholder="コースを選択" />
+          </SelectTrigger>
+          <SelectContent>
+            {courses?.map((course) => (
+              <SelectItem key={course.slug} value={course.slug}>
+                {course.name}
+              </SelectItem>
             ))}
-          </div>
-        </RadioGroup>
+          </SelectContent>
+        </Select>
         {errors.course && (
           <p className="text-sm text-destructive">{errors.course.message}</p>
         )}

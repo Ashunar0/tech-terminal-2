@@ -10,8 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { COURSES } from '@/constants/courses';
-import { CourseSlug } from '@/types';
+import { useCourses } from '@/hooks';
 
 const COURSE_PARAM = 'course';
 
@@ -23,9 +22,10 @@ export function CourseTabs({ className }: CourseTabsProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
+  const { data: courses } = useCourses();
 
   const currentCourse = useMemo(() => {
-    return (searchParams.get(COURSE_PARAM) as CourseSlug | null) || 'all';
+    return searchParams.get(COURSE_PARAM) || 'all';
   }, [searchParams]);
 
   const handleCourseChange = useCallback(
@@ -53,7 +53,7 @@ export function CourseTabs({ className }: CourseTabsProps) {
       >
         <TabsList>
           <TabsTrigger value="all">All</TabsTrigger>
-          {COURSES.map((course) => (
+          {courses?.map((course) => (
             <TabsTrigger key={course.slug} value={course.slug}>
               {course.name}
             </TabsTrigger>
@@ -68,7 +68,7 @@ export function CourseTabs({ className }: CourseTabsProps) {
         </SelectTrigger>
         <SelectContent>
           <SelectItem value="all">All</SelectItem>
-          {COURSES.map((course) => (
+          {courses?.map((course) => (
             <SelectItem key={course.slug} value={course.slug}>
               {course.name}
             </SelectItem>

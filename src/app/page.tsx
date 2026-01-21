@@ -10,7 +10,7 @@ import { useArticles, usePagination } from '@/hooks';
 import { Article, ArticleFilters, CourseSlug } from '@/types';
 
 const PAGE_SIZE = 20;
-const MIN_LOADING_TIME = 1000; // 最低1秒間ローディング表示
+const MIN_LOADING_TIME = 300; // 最低1秒間ローディング表示
 
 function HomeContent() {
   const searchParams = useSearchParams();

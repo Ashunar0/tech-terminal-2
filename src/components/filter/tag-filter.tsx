@@ -65,7 +65,7 @@ export function TagFilter({ className }: TagFilterProps) {
           <Badge
             key={tag.id}
             variant={isSelected ? 'default' : 'outline'}
-            className="cursor-pointer transition-colors hover:bg-primary/80"
+            className="cursor-pointer transition-colors hover:bg-primary/10"
             onClick={() => handleTagToggle(tag.id)}
           >
             {tag.name}

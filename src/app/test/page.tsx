@@ -80,7 +80,7 @@ export default function TestPage() {
     addLog('🔄 Seed実行中...');
     try {
       const result = await seedAll();
-      addLog(`✅ Seed完了: courses(作成:${result.courses.created}, スキップ:${result.courses.skipped}), tags(作成:${result.tags.created}, スキップ:${result.tags.skipped})`);
+      addLog(`✅ Seed完了: courses(作成:${result.courses.created}, 更新:${result.courses.updated}, スキップ:${result.courses.skipped}), tags(作成:${result.tags.created}, スキップ:${result.tags.skipped})`);
       toast.success('初期データを投入しました');
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : String(error);

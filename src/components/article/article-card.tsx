@@ -5,9 +5,13 @@ import { ExternalLink, MessageCircle } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/ui/tooltip';
 import { Article } from '@/types';
-import { useTags } from '@/hooks';
-import { COURSE_MAP } from '@/constants/courses';
+import { useTags, useCourses } from '@/hooks';
 import { cn } from '@/lib/utils';
 
 interface ArticleCardProps {
@@ -18,7 +22,9 @@ interface ArticleCardProps {
 
 export function ArticleCard({ article, onClick, className }: ArticleCardProps) {
   const { data: allTags } = useTags();
+  const { data: courses } = useCourses();
   const activeComments = article.comments.filter((c) => !c.deletedAt);
+  const course = courses?.find((c) => c.slug === article.course);
 
   // タグIDからタグ名を取得
   const tagNames = article.tags
@@ -33,7 +39,7 @@ export function ArticleCard({ article, onClick, className }: ArticleCardProps) {
   return (
     <Card
       className={cn(
-        'cursor-pointer overflow-hidden transition-shadow hover:shadow-md',
+        'cursor-pointer overflow-hidden transition-shadow hover:shadow-md py-2',
         className
       )}
       onClick={onClick}
@@ -54,27 +60,37 @@ export function ArticleCard({ article, onClick, className }: ArticleCardProps) {
           </div>
         )}
         {/* 外部リンクボタン */}
-        <Button
-          variant="secondary"
-          size="icon"
-          className="absolute right-2 top-2 h-8 w-8 opacity-80 hover:opacity-100"
-          onClick={handleExternalLinkClick}
-        >
-          <ExternalLink className="h-4 w-4" />
-          <span className="sr-only">記事を開く</span>
-        </Button>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              variant="secondary"
+              size="icon"
+              className="absolute right-2 top-2 h-8 w-8 opacity-80 hover:opacity-100"
+              onClick={handleExternalLinkClick}
+            >
+              <ExternalLink className="h-4 w-4" />
+              <span className="sr-only">記事を開く</span>
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>記事を開く</TooltipContent>
+        </Tooltip>
       </div>
 
       <CardContent className="p-4">
+        {/* コース */}
+        {course && (
+          <Badge
+            className="mb-2 text-xs text-white"
+            style={{ backgroundColor: course.color }}
+          >
+            {course.name}
+          </Badge>
+        )}
+
         {/* タイトル */}
         <h3 className="mb-2 line-clamp-2 text-sm font-semibold">
           {article.title}
         </h3>
-
-        {/* コース */}
-        <p className="mb-2 text-xs text-muted-foreground">
-          {COURSE_MAP[article.course]}
-        </p>
 
         {/* タグ */}
         {tagNames.length > 0 && (

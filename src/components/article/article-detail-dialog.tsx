@@ -17,8 +17,7 @@ import { CommentList, CommentForm } from '@/components/comment';
 import { ArticleFormDialog } from './article-form-dialog';
 import { ArticleDeleteDialog } from './article-delete-dialog';
 import { Article } from '@/types';
-import { useTags } from '@/hooks';
-import { COURSE_MAP } from '@/constants/courses';
+import { useTags, useCourses } from '@/hooks';
 import { formatRelativeTime } from '@/lib/utils/date';
 
 interface ArticleDetailDialogProps {
@@ -33,10 +32,13 @@ export function ArticleDetailDialog({
   onOpenChange,
 }: ArticleDetailDialogProps) {
   const { data: allTags } = useTags();
+  const { data: courses } = useCourses();
   const [showEditDialog, setShowEditDialog] = useState(false);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
 
   if (!article) return null;
+
+  const course = courses?.find((c) => c.slug === article.course);
 
   // タグIDからタグ名を取得
   const tagNames = article.tags
@@ -67,7 +69,7 @@ export function ArticleDetailDialog({
 
               {/* メタ情報 */}
               <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-                <span>{COURSE_MAP[article.course]}</span>
+                <span>{course?.name ?? article.course}</span>
                 <span>•</span>
                 <span>{formatRelativeTime(article.createdAt)}</span>
               </div>
