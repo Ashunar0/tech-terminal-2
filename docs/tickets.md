@@ -70,32 +70,32 @@
 
 ---
 
-## Phase 3: Firebase操作実装
+## Phase 3: Firebase操作実装 ✅
 
 ### 3.1 記事 CRUD
-- [ ] `lib/firebase/articles.ts`
-  - [ ] `getArticles()` - 記事一覧取得（フィルター・ページネーション対応）
-  - [ ] `getArticleById()` - 記事詳細取得
-  - [ ] `createArticle()` - 記事作成
-  - [ ] `updateArticle()` - 記事更新
-  - [ ] `deleteArticle()` - 記事削除（ソフトデリート）
-  - [ ] `checkDuplicateUrl()` - URL重複チェック
+- [x] `lib/firebase/articles.ts`
+  - [x] `getArticles()` - 記事一覧取得（フィルター・ページネーション対応）
+  - [x] `getArticleById()` - 記事詳細取得
+  - [x] `createArticle()` - 記事作成
+  - [x] `updateArticle()` - 記事更新
+  - [x] `deleteArticle()` - 記事削除（ソフトデリート）
+  - [x] `checkDuplicateUrl()` - URL重複チェック
 
 ### 3.2 コメント操作
-- [ ] `lib/firebase/comments.ts`
-  - [ ] `addComment()` - コメント追加
-  - [ ] `deleteComment()` - コメント削除（ソフトデリート）
+- [x] `lib/firebase/comments.ts`
+  - [x] `addComment()` - コメント追加
+  - [x] `deleteComment()` - コメント削除（ソフトデリート）
 
 ### 3.3 マスタデータ取得
-- [ ] `lib/firebase/courses.ts`
-  - [ ] `getCourses()` - コース一覧取得
-- [ ] `lib/firebase/tags.ts`
-  - [ ] `getTags()` - タグ一覧取得
-  - [ ] `createTag()` - 新規タグ追加
+- [x] `lib/firebase/courses.ts`
+  - [x] `getCourses()` - コース一覧取得
+- [x] `lib/firebase/tags.ts`
+  - [x] `getTags()` - タグ一覧取得
+  - [x] `createTag()` - 新規タグ追加
 
 ### 3.4 Firestore初期データ
-- [ ] courses コレクション初期データ投入
-- [ ] tags コレクション初期データ投入（プリセットタグ）
+- [x] courses コレクション初期データ投入
+- [x] tags コレクション初期データ投入（プリセットタグ）
 
 ---
 
