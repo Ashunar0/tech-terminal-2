@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -15,7 +15,9 @@ import {
   addComment,
   getCourses,
   getTags,
+  db,
 } from '@/lib/firebase';
+import { collection, getDocs } from 'firebase/firestore';
 import { Article, Course, Tag } from '@/types';
 
 export default function TestPage() {
@@ -25,19 +27,65 @@ export default function TestPage() {
   const [tags, setTags] = useState<Tag[]>([]);
   const [testArticleId, setTestArticleId] = useState<string>('');
   const [logs, setLogs] = useState<string[]>([]);
+  const [firebaseStatus, setFirebaseStatus] = useState<'checking' | 'connected' | 'error'>('checking');
+  const [envStatus, setEnvStatus] = useState<Record<string, boolean>>({});
 
   const addLog = (message: string) => {
+    console.log(message);
     setLogs((prev) => [...prev, `[${new Date().toLocaleTimeString()}] ${message}`]);
+  };
+
+  // 環境変数チェック
+  useEffect(() => {
+    const envVars = {
+      NEXT_PUBLIC_FIREBASE_API_KEY: !!process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+      NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: !!process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+      NEXT_PUBLIC_FIREBASE_PROJECT_ID: !!process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+      NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: !!process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+      NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: !!process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+      NEXT_PUBLIC_FIREBASE_APP_ID: !!process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+    };
+    setEnvStatus(envVars);
+
+    const allSet = Object.values(envVars).every(Boolean);
+    if (!allSet) {
+      addLog('⚠️ 環境変数が未設定です。.env.localを確認してください');
+    }
+  }, []);
+
+  // Firebase接続テスト
+  const handleTestConnection = async () => {
+    setLoading('connection');
+    addLog('🔄 Firebase接続テスト中...');
+    try {
+      // 簡単なクエリを実行して接続確認
+      const testRef = collection(db, 'courses');
+      await getDocs(testRef);
+      setFirebaseStatus('connected');
+      addLog('✅ Firebase接続成功');
+      toast.success('Firebase接続成功');
+    } catch (error) {
+      setFirebaseStatus('error');
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      console.error('Firebase接続エラー:', error);
+      addLog(`❌ Firebase接続エラー: ${errorMessage}`);
+      toast.error('Firebase接続に失敗しました');
+    } finally {
+      setLoading(null);
+    }
   };
 
   const handleSeed = async () => {
     setLoading('seed');
+    addLog('🔄 Seed実行中...');
     try {
       const result = await seedAll();
       addLog(`✅ Seed完了: courses(作成:${result.courses.created}, スキップ:${result.courses.skipped}), tags(作成:${result.tags.created}, スキップ:${result.tags.skipped})`);
       toast.success('初期データを投入しました');
     } catch (error) {
-      addLog(`❌ Seedエラー: ${error}`);
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      console.error('Seedエラー:', error);
+      addLog(`❌ Seedエラー: ${errorMessage}`);
       toast.error('初期データ投入に失敗しました');
     } finally {
       setLoading(null);
@@ -51,7 +99,9 @@ export default function TestPage() {
       setCourses(data);
       addLog(`✅ コース取得: ${data.length}件`);
     } catch (error) {
-      addLog(`❌ コース取得エラー: ${error}`);
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      console.error('コース取得エラー:', error);
+      addLog(`❌ コース取得エラー: ${errorMessage}`);
       toast.error('コース取得に失敗しました');
     } finally {
       setLoading(null);
@@ -65,7 +115,9 @@ export default function TestPage() {
       setTags(data);
       addLog(`✅ タグ取得: ${data.length}件`);
     } catch (error) {
-      addLog(`❌ タグ取得エラー: ${error}`);
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      console.error('タグ取得エラー:', error);
+      addLog(`❌ タグ取得エラー: ${errorMessage}`);
       toast.error('タグ取得に失敗しました');
     } finally {
       setLoading(null);
@@ -93,7 +145,9 @@ export default function TestPage() {
       addLog(`✅ 記事作成: ID=${id}`);
       toast.success('記事を作成しました');
     } catch (error) {
-      addLog(`❌ 記事作成エラー: ${error}`);
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      console.error('記事作成エラー:', error);
+      addLog(`❌ 記事作成エラー: ${errorMessage}`);
       toast.error('記事作成に失敗しました');
     } finally {
       setLoading(null);
@@ -112,7 +166,9 @@ export default function TestPage() {
       setArticles(result.articles);
       addLog(`✅ 記事一覧取得: ${result.articles.length}件`);
     } catch (error) {
-      addLog(`❌ 記事一覧取得エラー: ${error}`);
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      console.error('記事一覧取得エラー:', error);
+      addLog(`❌ 記事一覧取得エラー: ${errorMessage}`);
       toast.error('記事一覧取得に失敗しました');
     } finally {
       setLoading(null);
@@ -133,7 +189,9 @@ export default function TestPage() {
         addLog(`⚠️ 記事が見つかりません: ${testArticleId}`);
       }
     } catch (error) {
-      addLog(`❌ 記事詳細取得エラー: ${error}`);
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      console.error('記事詳細取得エラー:', error);
+      addLog(`❌ 記事詳細取得エラー: ${errorMessage}`);
       toast.error('記事詳細取得に失敗しました');
     } finally {
       setLoading(null);
@@ -154,7 +212,9 @@ export default function TestPage() {
       addLog(`✅ 記事更新: ID=${testArticleId}`);
       toast.success('記事を更新しました');
     } catch (error) {
-      addLog(`❌ 記事更新エラー: ${error}`);
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      console.error('記事更新エラー:', error);
+      addLog(`❌ 記事更新エラー: ${errorMessage}`);
       toast.error('記事更新に失敗しました');
     } finally {
       setLoading(null);
@@ -175,7 +235,9 @@ export default function TestPage() {
       addLog(`✅ コメント追加: ID=${comment.id}`);
       toast.success('コメントを追加しました');
     } catch (error) {
-      addLog(`❌ コメント追加エラー: ${error}`);
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      console.error('コメント追加エラー:', error);
+      addLog(`❌ コメント追加エラー: ${errorMessage}`);
       toast.error('コメント追加に失敗しました');
     } finally {
       setLoading(null);
@@ -194,7 +256,9 @@ export default function TestPage() {
       setTestArticleId('');
       toast.success('記事を削除しました');
     } catch (error) {
-      addLog(`❌ 記事削除エラー: ${error}`);
+      const errorMessage = error instanceof Error ? error.message : String(error);
+      console.error('記事削除エラー:', error);
+      addLog(`❌ 記事削除エラー: ${errorMessage}`);
       toast.error('記事削除に失敗しました');
     } finally {
       setLoading(null);
@@ -206,7 +270,40 @@ export default function TestPage() {
       <h1 className="text-3xl font-bold mb-8">Firebase テストページ</h1>
 
       <div className="grid gap-6">
-        {/* 初期データ投入 */}
+        {/* 0. 環境変数・接続確認 */}
+        <Card>
+          <CardHeader>
+            <CardTitle>0. 環境変数・接続確認</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div>
+              <strong className="text-sm">環境変数:</strong>
+              <div className="grid grid-cols-2 gap-2 mt-2 text-sm">
+                {Object.entries(envStatus).map(([key, value]) => (
+                  <div key={key} className="flex items-center gap-2">
+                    <span className={value ? 'text-green-600' : 'text-red-600'}>
+                      {value ? '✓' : '✗'}
+                    </span>
+                    <span className="font-mono text-xs">{key.replace('NEXT_PUBLIC_FIREBASE_', '')}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="flex items-center gap-4">
+              <Button onClick={handleTestConnection} disabled={loading === 'connection'}>
+                {loading === 'connection' ? 'テスト中...' : 'Firebase接続テスト'}
+              </Button>
+              <span className="text-sm">
+                状態:{' '}
+                {firebaseStatus === 'checking' && <span className="text-gray-500">未確認</span>}
+                {firebaseStatus === 'connected' && <span className="text-green-600">接続済み ✓</span>}
+                {firebaseStatus === 'error' && <span className="text-red-600">接続エラー ✗</span>}
+              </span>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* 1. 初期データ投入 */}
         <Card>
           <CardHeader>
             <CardTitle>1. 初期データ投入</CardTitle>
