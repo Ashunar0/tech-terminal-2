@@ -16,30 +16,35 @@ function HomeContent() {
   const searchParams = useSearchParams();
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
-  const [minLoadingPassed, setMinLoadingPassed] = useState(false);
+  const [showContent, setShowContent] = useState(false);
 
   // URLパラメータからフィルター状態を復元
+  const course = searchParams.get('course') as CourseSlug | null;
+  const tags = searchParams.get('tags');
+  const query = searchParams.get('q');
+  const page = searchParams.get('page');
+
   const filters: ArticleFilters = useMemo(() => ({
-    course: (searchParams.get('course') as CourseSlug | null) || 'all',
-    tags: searchParams.get('tags')?.split(',').filter(Boolean) || [],
-    query: searchParams.get('q') || '',
-    page: parseInt(searchParams.get('page') || '1', 10),
-  }), [searchParams]);
+    course: course || 'all',
+    tags: tags?.split(',').filter(Boolean) || [],
+    query: query || '',
+    page: parseInt(page || '1', 10),
+  }), [course, tags, query, page]);
 
   // 記事一覧取得
-  const { data, isLoading: isQueryLoading } = useArticles(filters);
+  const { data, isLoading: isQueryLoading, isFetching } = useArticles(filters);
   const articles = data?.articles || [];
 
-  // 最低ローディング時間を確保
+  // 最低ローディング時間を確保（フィルター変更時のみリセット）
   useEffect(() => {
-    setMinLoadingPassed(false);
+    setShowContent(false);
     const timer = setTimeout(() => {
-      setMinLoadingPassed(true);
+      setShowContent(true);
     }, MIN_LOADING_TIME);
     return () => clearTimeout(timer);
-  }, [filters]);
+  }, [course, tags, query, page]);
 
-  const isLoading = isQueryLoading || !minLoadingPassed;
+  const isLoading = isQueryLoading || isFetching || !showContent;
 
   // ページネーション
   const pagination = usePagination({
