@@ -1,9 +1,10 @@
 'use client';
 
 import Image from 'next/image';
-import { MessageCircle } from 'lucide-react';
+import { ExternalLink, MessageCircle } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { Article } from '@/types';
 import { useTags } from '@/hooks';
 import { COURSE_MAP } from '@/constants/courses';
@@ -23,6 +24,11 @@ export function ArticleCard({ article, onClick, className }: ArticleCardProps) {
   const tagNames = article.tags
     .map((tagId) => allTags?.find((t) => t.id === tagId)?.name)
     .filter(Boolean) as string[];
+
+  const handleExternalLinkClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    window.open(article.url, '_blank', 'noopener,noreferrer');
+  };
 
   return (
     <Card
@@ -47,6 +53,16 @@ export function ArticleCard({ article, onClick, className }: ArticleCardProps) {
             No Image
           </div>
         )}
+        {/* 外部リンクボタン */}
+        <Button
+          variant="secondary"
+          size="icon"
+          className="absolute right-2 top-2 h-8 w-8 opacity-80 hover:opacity-100"
+          onClick={handleExternalLinkClick}
+        >
+          <ExternalLink className="h-4 w-4" />
+          <span className="sr-only">記事を開く</span>
+        </Button>
       </div>
 
       <CardContent className="p-4">
