@@ -99,41 +99,41 @@
 
 ---
 
-## Phase 4: カスタムフック実装
+## Phase 4: カスタムフック実装 ✅
 
 ### 4.1 記事関連フック
-- [ ] `hooks/use-articles.ts`
-  - [ ] `useArticles()` - 記事一覧取得
-  - [ ] `useArticle()` - 記事詳細取得
-  - [ ] `useCreateArticle()` - 記事作成ミューテーション
-  - [ ] `useUpdateArticle()` - 記事更新ミューテーション
-  - [ ] `useDeleteArticle()` - 記事削除ミューテーション
+- [x] `hooks/use-articles.ts`
+  - [x] `useArticles()` - 記事一覧取得
+  - [x] `useArticle()` - 記事詳細取得
+  - [x] `useCreateArticle()` - 記事作成ミューテーション
+  - [x] `useUpdateArticle()` - 記事更新ミューテーション
+  - [x] `useDeleteArticle()` - 記事削除ミューテーション
 
 ### 4.2 コメント関連フック
-- [ ] `hooks/use-comments.ts`
-  - [ ] `useAddComment()` - コメント追加ミューテーション
-  - [ ] `useDeleteComment()` - コメント削除ミューテーション
+- [x] `hooks/use-comments.ts`
+  - [x] `useAddComment()` - コメント追加ミューテーション
+  - [x] `useDeleteComment()` - コメント削除ミューテーション
 
 ### 4.3 マスタデータフック
-- [ ] `hooks/use-courses.ts` - コース一覧取得
-- [ ] `hooks/use-tags.ts` - タグ一覧取得・追加
+- [x] `hooks/use-courses.ts` - コース一覧取得
+- [x] `hooks/use-tags.ts` - タグ一覧取得・追加
 
 ### 4.4 OGP取得フック
-- [ ] `hooks/use-ogp.ts` - OGP情報取得
+- [x] `hooks/use-ogp.ts` - OGP情報取得
 
 ### 4.5 ページネーションフック
-- [ ] `hooks/use-pagination.ts` - ページ状態管理
+- [x] `hooks/use-pagination.ts` - ページ状態管理
 
 ---
 
-## Phase 5: API Route実装
+## Phase 5: API Route実装 ✅
 
 ### 5.1 OGP取得API
-- [ ] `app/api/ogp/route.ts`
-  - [ ] URLパラメータ受け取り
-  - [ ] open-graph-scraper でOGP取得
-  - [ ] 成功/失敗レスポンス返却
-  - [ ] エラーハンドリング
+- [x] `app/api/ogp/route.ts`
+  - [x] URLパラメータ受け取り
+  - [x] open-graph-scraper でOGP取得
+  - [x] 成功/失敗レスポンス返却
+  - [x] エラーハンドリング
 
 ---
 
