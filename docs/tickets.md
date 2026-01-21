@@ -1,72 +1,72 @@
 # Tech Terminal 実装チケット
 
-## Phase 1: プロジェクトセットアップ
+## Phase 1: プロジェクトセットアップ ✅
 
 ### 1.1 Next.js プロジェクト初期化
-- [ ] Next.js 14+ (App Router) プロジェクト作成
-- [ ] TypeScript 設定
-- [ ] ESLint / Prettier 設定
-- [ ] パス エイリアス設定 (`@/`)
+- [x] Next.js 14+ (App Router) プロジェクト作成
+- [x] TypeScript 設定
+- [x] ESLint / Prettier 設定
+- [x] パス エイリアス設定 (`@/`)
 
 ### 1.2 shadcn/ui セットアップ
-- [ ] Tailwind CSS 設定
-- [ ] shadcn/ui 初期化
-- [ ] 必要なコンポーネントをインストール
-  - [ ] Button
-  - [ ] Card
-  - [ ] Dialog
-  - [ ] Input
-  - [ ] Tabs
-  - [ ] Badge
-  - [ ] Select
-  - [ ] RadioGroup
-  - [ ] Textarea
-  - [ ] Skeleton
+- [x] Tailwind CSS 設定
+- [x] shadcn/ui 初期化
+- [x] 必要なコンポーネントをインストール
+  - [x] Button
+  - [x] Card
+  - [x] Dialog
+  - [x] Input
+  - [x] Tabs
+  - [x] Badge
+  - [x] Select
+  - [x] RadioGroup
+  - [x] Textarea
+  - [x] Skeleton
 
 ### 1.3 依存パッケージインストール
-- [ ] TanStack Query
-- [ ] React Hook Form
-- [ ] Zod (@hookform/resolvers)
-- [ ] Firebase SDK
-- [ ] date-fns
-- [ ] nanoid
-- [ ] sonner (トースト)
-- [ ] lucide-react (アイコン)
-- [ ] open-graph-scraper
+- [x] TanStack Query
+- [x] React Hook Form
+- [x] Zod (@hookform/resolvers)
+- [x] Firebase SDK
+- [x] date-fns
+- [x] nanoid
+- [x] sonner (トースト)
+- [x] lucide-react (アイコン)
+- [x] open-graph-scraper
 
 ### 1.4 Firebase セットアップ
-- [ ] Firebase プロジェクト作成
-- [ ] Firestore 有効化
-- [ ] 環境変数設定 (.env.local)
-- [ ] Firebase 初期化ファイル作成 (`lib/firebase/config.ts`)
+- [x] Firebase プロジェクト作成
+- [x] Firestore 有効化
+- [x] 環境変数設定 (.env.local)
+- [x] Firebase 初期化ファイル作成 (`lib/firebase/config.ts`)
 
 ---
 
-## Phase 2: 基盤実装
+## Phase 2: 基盤実装 ✅
 
 ### 2.1 型定義
-- [ ] `types/article.ts` - Article, ArticleFormData, ArticleFilters
-- [ ] `types/comment.ts` - Comment, CommentFormData
-- [ ] `types/course.ts` - Course, CourseSlug
-- [ ] `types/tag.ts` - Tag, TagCategory
-- [ ] `types/ogp.ts` - OgpData, OgpResponse
+- [x] `types/article.ts` - Article, ArticleFormData, ArticleFilters
+- [x] `types/comment.ts` - Comment, CommentFormData
+- [x] `types/course.ts` - Course, CourseSlug
+- [x] `types/tag.ts` - Tag, TagCategory
+- [x] `types/ogp.ts` - OgpData, OgpResponse
 
 ### 2.2 バリデーションスキーマ
-- [ ] `lib/validations/article.ts` - 記事バリデーション
-- [ ] `lib/validations/comment.ts` - コメントバリデーション
+- [x] `lib/validations/article.ts` - 記事バリデーション
+- [x] `lib/validations/comment.ts` - コメントバリデーション
 
 ### 2.3 ユーティリティ関数
-- [ ] `lib/utils/cn.ts` - クラス名結合
-- [ ] `lib/utils/url.ts` - URL正規化（クエリパラメータ除去）
-- [ ] `lib/utils/date.ts` - 日付フォーマット（相対時間表示）
+- [x] `lib/utils/cn.ts` - クラス名結合
+- [x] `lib/utils/url.ts` - URL正規化（クエリパラメータ除去）
+- [x] `lib/utils/date.ts` - 日付フォーマット（相対時間表示）
 
 ### 2.4 定数定義
-- [ ] `constants/courses.ts` - コース一覧
-- [ ] `constants/tags.ts` - プリセットタグ一覧
+- [x] `constants/courses.ts` - コース一覧
+- [x] `constants/tags.ts` - プリセットタグ一覧
 
 ### 2.5 プロバイダー設定
-- [ ] `providers/query-provider.tsx` - TanStack Query Provider
-- [ ] `app/layout.tsx` にプロバイダー適用
+- [x] `providers/query-provider.tsx` - TanStack Query Provider
+- [x] `app/layout.tsx` にプロバイダー適用
 
 ---
 
