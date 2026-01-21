@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, Suspense } from 'react';
+import { useState, useMemo, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Header, Container } from '@/components/layout';
 import { CourseTabs, SearchBar, TagFilter } from '@/components/filter';
@@ -10,11 +10,13 @@ import { useArticles, usePagination } from '@/hooks';
 import { Article, ArticleFilters, CourseSlug } from '@/types';
 
 const PAGE_SIZE = 20;
+const MIN_LOADING_TIME = 1000; // 最低1秒間ローディング表示
 
 function HomeContent() {
   const searchParams = useSearchParams();
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
+  const [minLoadingPassed, setMinLoadingPassed] = useState(false);
 
   // URLパラメータからフィルター状態を復元
   const filters: ArticleFilters = useMemo(() => ({
@@ -25,8 +27,19 @@ function HomeContent() {
   }), [searchParams]);
 
   // 記事一覧取得
-  const { data, isLoading } = useArticles(filters);
+  const { data, isLoading: isQueryLoading } = useArticles(filters);
   const articles = data?.articles || [];
+
+  // 最低ローディング時間を確保
+  useEffect(() => {
+    setMinLoadingPassed(false);
+    const timer = setTimeout(() => {
+      setMinLoadingPassed(true);
+    }, MIN_LOADING_TIME);
+    return () => clearTimeout(timer);
+  }, [filters]);
+
+  const isLoading = isQueryLoading || !minLoadingPassed;
 
   // ページネーション
   const pagination = usePagination({
