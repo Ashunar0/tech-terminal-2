@@ -16,13 +16,23 @@ const TAGS_COLLECTION = 'tags';
  */
 export async function getTags(): Promise<Tag[]> {
   const tagsRef = collection(db, TAGS_COLLECTION);
-  const q = query(tagsRef, orderBy('category', 'asc'), orderBy('name', 'asc'));
+  // インデックス不要のシンプルなクエリ
+  const q = query(tagsRef, orderBy('name', 'asc'));
   const snapshot = await getDocs(q);
 
-  return snapshot.docs.map((doc) => ({
+  const tags = snapshot.docs.map((doc) => ({
     id: doc.id,
     ...doc.data(),
   })) as Tag[];
+
+  // クライアントサイドでカテゴリ順にソート
+  return tags.sort((a, b) => {
+    const categoryOrder = ['tech', 'phase', 'difficulty', 'other'];
+    const aIndex = categoryOrder.indexOf(a.category);
+    const bIndex = categoryOrder.indexOf(b.category);
+    if (aIndex !== bIndex) return aIndex - bIndex;
+    return a.name.localeCompare(b.name);
+  });
 }
 
 /**
