@@ -137,16 +137,16 @@
 
 ---
 
-## Phase 6: レイアウトコンポーネント実装
+## Phase 6: レイアウトコンポーネント実装 ✅
 
 ### 6.1 共通レイアウト
-- [ ] `components/layout/header.tsx` - ヘッダー（ロゴ、記事追加ボタン）
-- [ ] `components/layout/container.tsx` - コンテナ
+- [x] `components/layout/header.tsx` - ヘッダー（ロゴ、記事追加ボタン）
+- [x] `components/layout/container.tsx` - コンテナ
 
 ### 6.2 共通コンポーネント
-- [ ] `components/common/loading.tsx` - ローディング表示
-- [ ] `components/common/empty-state.tsx` - 空状態表示
-- [ ] `components/common/pagination.tsx` - ページネーション
+- [x] `components/common/loading.tsx` - ローディング表示
+- [x] `components/common/empty-state.tsx` - 空状態表示
+- [x] `components/common/pagination.tsx` - ページネーション
 
 ---
 
