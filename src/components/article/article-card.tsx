@@ -1,0 +1,89 @@
+'use client';
+
+import Image from 'next/image';
+import { MessageCircle } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Article } from '@/types';
+import { useTags } from '@/hooks';
+import { COURSE_MAP } from '@/constants/courses';
+import { cn } from '@/lib/utils';
+
+interface ArticleCardProps {
+  article: Article;
+  onClick?: () => void;
+  className?: string;
+}
+
+export function ArticleCard({ article, onClick, className }: ArticleCardProps) {
+  const { data: allTags } = useTags();
+  const activeComments = article.comments.filter((c) => !c.deletedAt);
+
+  // タグIDからタグ名を取得
+  const tagNames = article.tags
+    .map((tagId) => allTags?.find((t) => t.id === tagId)?.name)
+    .filter(Boolean) as string[];
+
+  return (
+    <Card
+      className={cn(
+        'cursor-pointer overflow-hidden transition-shadow hover:shadow-md',
+        className
+      )}
+      onClick={onClick}
+    >
+      {/* サムネイル */}
+      <div className="relative aspect-video w-full overflow-hidden bg-muted">
+        {article.thumbnail ? (
+          <Image
+            src={article.thumbnail}
+            alt={article.title}
+            fill
+            className="object-cover"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center text-muted-foreground">
+            No Image
+          </div>
+        )}
+      </div>
+
+      <CardContent className="p-4">
+        {/* タイトル */}
+        <h3 className="mb-2 line-clamp-2 text-sm font-semibold">
+          {article.title}
+        </h3>
+
+        {/* コース */}
+        <p className="mb-2 text-xs text-muted-foreground">
+          {COURSE_MAP[article.course]}
+        </p>
+
+        {/* タグ */}
+        {tagNames.length > 0 && (
+          <div className="mb-2 flex flex-wrap gap-1">
+            {tagNames.slice(0, 3).map((name) => (
+              <Badge key={name} variant="secondary" className="text-xs">
+                {name}
+              </Badge>
+            ))}
+            {tagNames.length > 3 && (
+              <Badge variant="secondary" className="text-xs">
+                +{tagNames.length - 3}
+              </Badge>
+            )}
+          </div>
+        )}
+
+        {/* コメント数 */}
+        {activeComments.length > 0 && (
+          <div className="flex items-center gap-1 text-xs text-muted-foreground">
+            <MessageCircle className="h-3 w-3" />
+            <span>{activeComments.length}</span>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}

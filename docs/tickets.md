@@ -171,78 +171,78 @@
 
 ---
 
-## Phase 8: 記事コンポーネント実装
+## Phase 8: 記事コンポーネント実装 ✅
 
 ### 8.1 記事カード
-- [ ] `components/article/article-card.tsx`
-  - [ ] サムネイル表示
-  - [ ] タイトル表示
-  - [ ] タグバッジ表示
-  - [ ] コメントプレビュー
-  - [ ] クリックで詳細モーダル
+- [x] `components/article/article-card.tsx`
+  - [x] サムネイル表示
+  - [x] タイトル表示
+  - [x] タグバッジ表示
+  - [x] コメントプレビュー
+  - [x] クリックで詳細モーダル
 
 ### 8.2 記事一覧
-- [ ] `components/article/article-list.tsx`
-  - [ ] グリッドレイアウト
-  - [ ] ローディング状態
-  - [ ] 空状態
+- [x] `components/article/article-list.tsx`
+  - [x] グリッドレイアウト
+  - [x] ローディング状態
+  - [x] 空状態
 
 ### 8.3 記事フォーム
-- [ ] `components/article/article-form.tsx`
-  - [ ] URL入力 + OGP取得ボタン
-  - [ ] OGPプレビュー表示
-  - [ ] OGP取得失敗時の手動入力
-  - [ ] タイトル入力（編集可能）
-  - [ ] コース選択（ラジオボタン）
-  - [ ] タグ選択 + 自由追加
-  - [ ] React Hook Form + Zod バリデーション
-  - [ ] 送信処理
+- [x] `components/article/article-form.tsx`
+  - [x] URL入力 + OGP取得ボタン
+  - [x] OGPプレビュー表示
+  - [x] OGP取得失敗時の手動入力
+  - [x] タイトル入力（編集可能）
+  - [x] コース選択（ラジオボタン）
+  - [x] タグ選択 + 自由追加
+  - [x] React Hook Form + Zod バリデーション
+  - [x] 送信処理
 
 ### 8.4 記事追加・編集モーダル
-- [ ] `components/article/article-form-dialog.tsx`
-  - [ ] 追加/編集モード切り替え
-  - [ ] フォーム組み込み
-  - [ ] 送信成功時のトースト通知
+- [x] `components/article/article-form-dialog.tsx`
+  - [x] 追加/編集モード切り替え
+  - [x] フォーム組み込み
+  - [x] 送信成功時のトースト通知
 
 ### 8.5 記事詳細モーダル
-- [ ] `components/article/article-detail-dialog.tsx`
-  - [ ] サムネイル表示
-  - [ ] タイトル・description表示
-  - [ ] タグ表示
-  - [ ] コメント一覧
-  - [ ] コメント追加フォーム
-  - [ ] 外部リンクボタン
-  - [ ] 編集ボタン
-  - [ ] 削除ボタン
+- [x] `components/article/article-detail-dialog.tsx`
+  - [x] サムネイル表示
+  - [x] タイトル・description表示
+  - [x] タグ表示
+  - [x] コメント一覧
+  - [x] コメント追加フォーム
+  - [x] 外部リンクボタン
+  - [x] 編集ボタン
+  - [x] 削除ボタン
 
 ### 8.6 削除確認ダイアログ
-- [ ] `components/article/article-delete-dialog.tsx`
-  - [ ] 確認メッセージ
-  - [ ] キャンセル/削除ボタン
-  - [ ] 削除処理
+- [x] `components/article/article-delete-dialog.tsx`
+  - [x] 確認メッセージ
+  - [x] キャンセル/削除ボタン
+  - [x] 削除処理
 
 ---
 
-## Phase 9: コメントコンポーネント実装
+## Phase 9: コメントコンポーネント実装 ✅
 
 ### 9.1 コメント一覧
-- [ ] `components/comment/comment-list.tsx`
-  - [ ] コメント一覧表示
-  - [ ] 削除済みコメント非表示
+- [x] `components/comment/comment-list.tsx`
+  - [x] コメント一覧表示
+  - [x] 削除済みコメント非表示
 
 ### 9.2 コメントアイテム
-- [ ] `components/comment/comment-item.tsx`
-  - [ ] 投稿者名表示
-  - [ ] コメント本文表示
-  - [ ] 投稿日時表示（相対時間）
-  - [ ] 削除ボタン
+- [x] `components/comment/comment-item.tsx`
+  - [x] 投稿者名表示
+  - [x] コメント本文表示
+  - [x] 投稿日時表示（相対時間）
+  - [x] 削除ボタン
 
 ### 9.3 コメントフォーム
-- [ ] `components/comment/comment-form.tsx`
-  - [ ] 投稿者名入力
-  - [ ] コメント入力
-  - [ ] React Hook Form + Zod バリデーション
-  - [ ] 送信処理
+- [x] `components/comment/comment-form.tsx`
+  - [x] 投稿者名入力
+  - [x] コメント入力
+  - [x] React Hook Form + Zod バリデーション
+  - [x] 送信処理
 
 ---
 
