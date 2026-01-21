@@ -14,7 +14,13 @@ import { toast } from 'sonner';
 export const articleKeys = {
   all: ['articles'] as const,
   lists: () => [...articleKeys.all, 'list'] as const,
-  list: (filters: ArticleFilters) => [...articleKeys.lists(), filters] as const,
+  list: (filters: ArticleFilters) => [
+    ...articleKeys.lists(),
+    filters.course,
+    filters.tags.join(','),
+    filters.query,
+    filters.page,
+  ] as const,
   details: () => [...articleKeys.all, 'detail'] as const,
   detail: (id: string) => [...articleKeys.details(), id] as const,
 };
@@ -26,6 +32,7 @@ export function useArticles(filters: ArticleFilters) {
   return useQuery({
     queryKey: articleKeys.list(filters),
     queryFn: () => getArticles(filters),
+    staleTime: 30 * 1000, // 30秒間はキャッシュを使用
   });
 }
 
