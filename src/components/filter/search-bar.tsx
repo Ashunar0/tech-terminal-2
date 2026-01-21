@@ -28,12 +28,18 @@ export function SearchBar({
   );
 
   // URLパラメータの変更を監視
+  const currentSearchParam = searchParams.get(SEARCH_PARAM) || '';
   useEffect(() => {
-    setInputValue(searchParams.get(SEARCH_PARAM) || '');
-  }, [searchParams]);
+    setInputValue(currentSearchParam);
+  }, [currentSearchParam]);
 
   // デバウンス処理
   useEffect(() => {
+    // 現在のURL値と同じなら何もしない
+    if (inputValue.trim() === currentSearchParam) {
+      return;
+    }
+
     const timer = setTimeout(() => {
       const newParams = new URLSearchParams(searchParams.toString());
       if (inputValue.trim()) {
@@ -47,7 +53,7 @@ export function SearchBar({
     }, DEBOUNCE_MS);
 
     return () => clearTimeout(timer);
-  }, [inputValue, searchParams, router, pathname]);
+  }, [inputValue, currentSearchParam, searchParams, router, pathname]);
 
   const handleClear = useCallback(() => {
     setInputValue('');
