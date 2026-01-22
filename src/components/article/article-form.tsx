@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import Image from 'next/image';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -39,6 +39,14 @@ export function ArticleForm({
   const fetchOGP = useFetchOGP();
   const [newTagName, setNewTagName] = useState('');
   const [showNewTagInput, setShowNewTagInput] = useState(false);
+  const newTagInputRef = useRef<HTMLInputElement>(null);
+
+  // 新しいタグ入力欄が表示されたらフォーカス
+  useEffect(() => {
+    if (showNewTagInput) {
+      newTagInputRef.current?.focus();
+    }
+  }, [showNewTagInput]);
 
   const {
     register,
@@ -116,7 +124,7 @@ export function ArticleForm({
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       {/* URL入力 */}
       <div className="space-y-2">
-        <Label htmlFor="url">URL *</Label>
+        <Label htmlFor="url">URL <span className="text-destructive">*</span></Label>
         <div className="flex gap-2">
           <Input
             id="url"
@@ -166,7 +174,7 @@ export function ArticleForm({
 
       {/* タイトル入力 */}
       <div className="space-y-2">
-        <Label htmlFor="title">タイトル *</Label>
+        <Label htmlFor="title">タイトル <span className="text-destructive">*</span></Label>
         <Input
           id="title"
           placeholder="記事のタイトル"
@@ -190,7 +198,7 @@ export function ArticleForm({
 
       {/* コース選択 */}
       <div className="space-y-2">
-        <Label>コース *</Label>
+        <Label>コース <span className="text-destructive">*</span></Label>
         <Select
           defaultValue={article?.course}
           onValueChange={(value) => setValue('course', value)}
@@ -231,6 +239,7 @@ export function ArticleForm({
           {showNewTagInput ? (
             <div className="flex items-center gap-1">
               <Input
+                ref={newTagInputRef}
                 value={newTagName}
                 onChange={(e) => setNewTagName(e.target.value)}
                 placeholder="新しいタグ"
